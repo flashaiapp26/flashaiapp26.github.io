@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["HTQA6U6P97.app.flashai.mobile"],
+        "components": [
+          { "/": "/share/*", "comment": "Deck share links" },
+          { "/": "/share", "comment": "Deck share links without the trailing slash" }
+        ]
+      }
+    ]
+  }
+}
