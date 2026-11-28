@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>FlashAI ‚Äì A deck was shared with you</title>
+  <meta name="description" content="Open it in FlashAI to add it to your decks.">
+  <meta name="apple-itunes-app" content="app-id=6775237612">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FlashAI">
+  <meta property="og:title" content="A FlashAI deck was shared with you">
+  <meta property="og:description" content="Tap to open it in FlashAI and add it to your decks.">
+  <meta property="og:image" content="https://flashaiapp26.github.io/icon.png">
+  <meta name="theme-color" content="#1C1C1E">
+  <link rel="icon" href="/icon.png">
+  <style>
+    :root {
+      --bg: #F6F1E7; --surface: #FFFCF5; --text: #2B2722; --muted: #6E675C;
+      --border: #DDD4C2; --primary: #1D9E75; --primary-text: #085041;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1C1C1E; --surface: #2C2C2E; --text: #FFFFFF; --muted: #8E8E93;
+        --border: #38383A;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+    }
+    main { width: 100%; max-width: 420px; text-align: center; }
+    .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+    h1 { font-size: 26px; margin: 20px 0 8px; line-height: 1.2; }
+    p { color: var(--muted); font-size: 16px; line-height: 1.45; margin: 0 0 24px; }
+    .btn {
+      display: block; width: 100%; padding: 15px 20px; border-radius: 12px; font-size: 17px;
+      font-weight: 700; text-decoration: none; margin-bottom: 12px;
+    }
+    .primary { background: var(--primary); color: var(--primary-text); }
+    .secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .hint { font-size: 14px; margin-top: 12px; }
+    .code {
+      display: inline-block; font-family: ui-monospace, Menlo, monospace; letter-spacing: 2px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 4px 10px; color: var(--text);
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="icon" src="/icon.png" alt="FlashAI">
+    <h1 id="title">A deck was shared with you</h1>
+    <p id="lead">Open it in FlashAI to add it to your decks. Shared decks need FlashAI Pro.</p>
+
+    <a id="open" class="btn primary" href="flashai://">Open in FlashAI</a>
+    <a class="btn secondary" href="https://apps.apple.com/app/id6775237612">Get FlashAI on the App Store</a>
+
+    <p class="hint" id="after">Just installed it? Come back to your message and tap the link again.</p>
+    <p class="hint hidden" id="codeLine">Deck code: <span class="code" id="code"></span></p>
+  </main>
+  <script>
+    (function () {
+      var match = /[?&]c=([A-Za-z0-9]+)/.exec(window.location.search);
+      var code = match ? match[1].toUpperCase() : '';
+      var valid = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{10}$/.test(code);
+      var open = document.getElementById('open');
+      if (valid) {
+        open.href = 'flashai://share?c=' + code;
+        document.getElementById('code').textContent = code;
+        document.getElementById('codeLine').classList.remove('hidden');
+      } else {
+        open.classList.add('hidden');
+        document.getElementById('after').classList.add('hidden');
+        document.getElementById('title').textContent = 'This link looks incomplete';
+        document.getElementById('lead').textContent =
+          'Ask your friend to send the deck link again. You can still get FlashAI below.';
+      }
+    })();
+  </script>
+</body>
+</html>
